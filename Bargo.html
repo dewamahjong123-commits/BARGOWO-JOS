@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bargowo Ai JP</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --warn: #f59e0b;
+      --warn-hover: #d97706;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      padding-bottom: 56px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-info {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+    }
+
+    .card-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .grid-ah {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-ah {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .input-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .input-box .count {
+      font-weight: 500;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 130px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kres-board {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 48px;
+      align-items: center;
+    }
+
+    .kres-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .kres-chip.eligible {
+      color: var(--text);
+      border-color: #475569;
+    }
+
+    .kres-chip.selected {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+
+    .kres-chip span {
+      font-weight: 500;
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    .kres-selector-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kres-btn-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .kres-toggle-btn {
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .kres-toggle-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #052e16;
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .picker-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .pick-btn {
+      padding: 8px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pick-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sub-box textarea {
+      min-height: 86px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button.btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    button.btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-generate-2d {
+      background: var(--accent);
+      color: #052e16;
+      flex: 1;
+      min-width: 135px;
+    }
+
+    .btn-generate-2d:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-generate-3d {
+      background: var(--warn);
+      color: #0f172a;
+      flex: 1;
+      min-width: 135px;
+    }
+
+    .btn-generate-3d:hover {
+      background: var(--warn-hover);
+      color: #fff;
+    }
+
+    .btn-generate-4d {
+      background: #8b5cf6;
+      color: #fff;
+      flex: 1;
+      min-width: 135px;
+    }
+
+    .btn-generate-4d:hover {
+      background: #7c3aed;
+    }
+
+    .btn-copy {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-copy:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-clear {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-clear:hover {
+      background: var(--danger-hover);
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .stats strong {
+      color: var(--accent);
+    }
+
+    textarea#resultBox {
+      min-height: 150px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #059669;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Bargowo Ai JP</h1>
+        <p>Kres ≥ 2x • Manual Antar-Kolom • Poltar 4 Posisi (As, Kop, Kepala, Ekor) & BBFS • Rakitan 2D / 3D / 4D</p>
+      </div>
+      <span class="badge">Offline • Auto-Save</span>
+    </header>
+
+    <!-- 1. 8 Kolom Input A-H -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">1. Input AI 2DB (8 Kolom: A–H)</div>
+          <div class="card-sub">Isi digit tunggal 0–9 (contoh: 1234). Duplikat dalam satu kolom otomatis diabaikan.</div>
+        </div>
+        <button class="btn btn-secondary" type="button" id="btnClearAH">Kosongkan A–H</button>
+      </div>
+      <div class="grid-ah" id="gridAH"></div>
+    </section>
+
+    <!-- 2. Mode Racik 2D (A-H Otomatis / Manual / Poltar 4 Posisi / BBFS) -->
+    <section class="card">
+      <div class="card-title">2. Pilih Jalur Sumber Generate 2D</div>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-mode="auto">Otomatis (Kres ≥ 2x)</button>
+        <button type="button" class="tab-btn" data-mode="manual">Manual (A–H)</button>
+        <button type="button" class="tab-btn" data-mode="poltar">Poltar 4 Posisi</button>
+        <button type="button" class="tab-btn" data-mode="bbfs">BBFS (Pelengkap)</button>
+      </div>
+
+      <!-- Panel Otomatis -->
+      <div class="panel active" id="panelAuto">
+        <div class="row">
+          <div class="field">
+            <label for="restMode">Sumber Angka "Sisanya"</label>
+            <select id="restMode">
+              <option value="input_rest">Sisa digit dari input A–H</option>
+              <option value="all_rest">Sisa dari seluruh digit 0–9</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="card-sub" style="margin-bottom:6px;">Peringkat Angka Kres (Live dari A–H — hanya yang ≥ 2x dapat dipilih untuk diadu):</div>
+          <div class="kres-board" id="kresBoard">
+            <span class="card-sub">Isi kolom A–H untuk melihat angka kres.</span>
+          </div>
+        </div>
+
+        <div class="kres-selector-box">
+          <div class="card-header">
+            <div class="card-sub"><strong>Pilih Perintah Adu Kres (Minimal 2x):</strong> Klik satu atau beberapa digit (contoh: 8 saja, 3 saja, atau 8 dan 3).</div>
+            <button type="button" class="btn btn-secondary" id="btnSelectAllKres">Pilih Semua ≥ 2x</button>
+          </div>
+          <div class="kres-btn-wrap" id="kresSelectButtons">
+            <span class="card-sub">Belum ada digit yang kres minimal 2x.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Manual -->
+      <div class="panel" id="panelManual">
+        <div class="row">
+          <div class="field">
+            <label for="manualExpr">Ekspresi Tarung Manual (contoh: <code>A*B, A*C, B*C, A*BC</code>)</label>
+            <input type="text" id="manualExpr" placeholder="Contoh: A*B, B*C, A*BC" />
+          </div>
+        </div>
+        <div class="card-sub">Pemilih Cepat (HP): pilih grup Kiri & Kanan lalu klik <b>+ Tambah Pasangan</b>.</div>
+        <div class="row" style="align-items:flex-end;">
+          <div class="field">
+            <label>Kolom Kiri (Kepala)</label>
+            <div class="picker-grid" id="pickLeft"></div>
+          </div>
+          <div class="field">
+            <label>Kolom Kanan (Ekor)</label>
+            <div class="picker-grid" id="pickRight"></div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btnAddPair" style="height:40px;">+ Tambah Pasangan</button>
+        </div>
+      </div>
+
+      <!-- Panel Poltar 4 Posisi -->
+      <div class="panel" id="panelPoltar">
+        <div class="grid-ah">
+          <div class="input-box">
+            <label for="poltarAs">Poltar — As (Ribuan)</label>
+            <input type="text" id="poltarAs" inputmode="numeric" placeholder="Contoh: 123" />
+          </div>
+          <div class="input-box">
+            <label for="poltarKop">Poltar — Kop (Ratusan)</label>
+            <input type="text" id="poltarKop" inputmode="numeric" placeholder="Contoh: 456" />
+          </div>
+          <div class="input-box">
+            <label for="poltarKepala">Poltar — Kepala (Puluhan)</label>
+            <input type="text" id="poltarKepala" inputmode="numeric" placeholder="Contoh: 789" />
+          </div>
+          <div class="input-box">
+            <label for="poltarEkor">Poltar — Ekor (Satuan)</label>
+            <input type="text" id="poltarEkor" inputmode="numeric" placeholder="Contoh: 012" />
+          </div>
+        </div>
+        <div class="card-sub">
+          <b>Generate 2D</b> memakai <b>Kepala × Ekor</b> (ikuti BB/Twin/Filter). <b>Generate 3D</b> memakai <b>Kop × Kepala × Ekor</b>. <b>Generate 4D</b> memakai <b>As × Kop × Kepala × Ekor</b>.
+        </div>
+      </div>
+
+      <!-- Panel BBFS -->
+      <div class="panel" id="panelBBFS">
+        <div class="row">
+          <div class="field">
+            <label for="bbfsInput">BBFS — Deretan Digit Bebas (contoh: 1234567)</label>
+            <input type="text" id="bbfsInput" inputmode="numeric" placeholder="Contoh: 1234567" />
+          </div>
+        </div>
+        <div class="card-sub">Gunakan tombol <b>Generate 2D</b> di bawah untuk membentuk seluruh kombinasi 2D dari BBFS (menghormati opsi BB, Twin, dan Filter AI Terkuat).</div>
+      </div>
+    </section>
+
+    <!-- 3. Input Massal Line 2D (Cari Kres & Pisah Hasil) -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">3. Input Massal Line 2D (Cari Kres & Pisah Hasil)</div>
+          <div class="card-sub">Tempel banyak line 2D (dipisah <code>*</code>, koma, spasi, atau enter). Semua angka diambil lalu dipisahkan: <b>Kres (≥ 2x)</b> & <b>Tidak Kres (1x)</b>.</div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary btn-secondary" style="background:var(--primary);color:#fff;" id="btnProcessMassal">Cari Kres Massal</button>
+          <button type="button" class="btn btn-clear btn-secondary" style="background:var(--danger);color:#fff;" id="btnResetMassal">Reset Kres Massal</button>
+        </div>
+      </div>
+
+      <textarea id="massalInput" rows="3" placeholder="Contoh: 12*34*56*12*78*34*90*12"></textarea>
+
+      <div class="split-grid">
+        <div class="sub-box">
+          <div class="card-header">
+            <span class="card-sub"><strong>Kres (≥ 2x):</strong> <strong id="countMassalKres" style="color:var(--accent);">0</strong> line</span>
+            <button type="button" class="btn btn-secondary" id="btnCopyMassalKres">Copy Kres</button>
+          </div>
+          <textarea id="massalKresOut" readonly placeholder="Hasil line Kres (≥ 2x)..."></textarea>
+        </div>
+        <div class="sub-box">
+          <div class="card-header">
+            <span class="card-sub"><strong>Tidak Kres (1x):</strong> <strong id="countMassalNon" style="color:#93c5fd;">0</strong> line</span>
+            <button type="button" class="btn btn-secondary" id="btnCopyMassalNon">Copy Tidak Kres</button>
+          </div>
+          <textarea id="massalNonOut" readonly placeholder="Hasil line Tidak Kres (1x)..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Opsi Kombinasi, Filter Terakhir, As & Kop, dan Sumber 2D Aktif -->
+    <section class="card">
+      <div class="card-title">4. Opsi Kombinasi, Filter Terakhir & Posisi As / Kop (3D & 4D)</div>
+      <div class="toggles">
+        <label class="toggle">
+          <input type="checkbox" id="optBB" checked />
+          Opsi BB (Bolak-Balik pada 2D)
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="optTwin" />
+          Sertakan Twin (00, 11, ... 99)
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="finalFilter">Filter Terakhir: AI Terkuat (1–2 digit, dukung 0–9)</label>
+          <input type="text" id="finalFilter" placeholder="Contoh: 7 atau 27 (kosong = tanpa filter)" />
+        </div>
+        <div class="field">
+          <label for="filterMode">Aturan Filter</label>
+          <select id="filterMode">
+            <option value="include">Wajib Mengandung Digit (Include)</option>
+            <option value="exclude">Buang yang Mengandung Digit (Exclude)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="separator">Pemisah Hasil</label>
+          <select id="separator">
+            <option value="*">Bintang (*)</option>
+            <option value=", ">Koma (, )</option>
+            <option value=" ">Spasi ( )</option>
+            <option value="\n">Baris Baru (Enter)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="inputAs">Input Posisi AS (Ribuan — untuk 4D)</label>
+          <input type="text" id="inputAs" inputmode="numeric" placeholder="Contoh: 123" />
+        </div>
+        <div class="field">
+          <label for="inputKop">Input Posisi KOP (Ratusan — untuk 3D & 4D)</label>
+          <input type="text" id="inputKop" inputmode="numeric" placeholder="Contoh: 456" />
+        </div>
+        <div class="field">
+          <label for="sourceOverride">Sumber 2D untuk Racik 3D / 4D</label>
+          <select id="sourceOverride">
+            <option value="auto">Otomatis (Ikut yang Terakhir Aktif)</option>
+            <option value="adu">Hasil Adu AI 2DB (Generate 2D Terakhir)</option>
+            <option value="massal_kres">Kres Massal — Kres (≥ 2x)</option>
+            <option value="massal_non">Kres Massal — Tidak Kres (1x)</option>
+            <option value="massal_all">Kres Massal — Gabung Semua</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row" style="justify-content:space-between;">
+        <span class="badge-info" id="activeSourceBadge">Sumber 2D Aktif: Belum ada (0 line)</span>
+      </div>
+    </section>
+
+    <!-- 5. Tombol Generate Terpisah (2D / 3D / 4D) & Kolom Tampungan Hasil -->
+    <section class="card">
+      <div class="btn-group">
+        <button type="button" class="btn btn-generate-2d" id="btnGen2D">⚡ Generate 2D</button>
+        <button type="button" class="btn btn-generate-3d" id="btnGen3D">🔥 Generate 3D (Kop+2D)</button>
+        <button type="button" class="btn btn-generate-4d" id="btnGen4D">💎 Generate 4D (As+Kop+2D)</button>
+        <button type="button" class="btn btn-copy" id="btnCopy">📋 Salin Hasil</button>
+        <button type="button" class="btn btn-clear" id="btnClearAll">🗑 Kosongkan Semua</button>
+      </div>
+
+      <div class="stats" id="statsBar">
+        <span>Total Tampungan: <strong id="statTotal">0</strong> line</span>
+        <span>•</span>
+        <span>Kategori: <strong id="statCategory">-</strong></span>
+        <span>•</span>
+        <span>Kres Diadu (≥2x): <strong id="statKres">-</strong></span>
+        <span>•</span>
+        <span>Jalur 2D: <strong id="statMode">Otomatis</strong></span>
+      </div>
+
+      <textarea id="resultBox" readonly placeholder="Kolom Tampungan Hasil (2D, 3D, 4D, atau Kres Massal) akan muncul di sini..."></textarea>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Berhasil!</div>
+
+  <script>
+    const COLS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+    const STORAGE_KEY = "bargowo_ai_jp_v1";
+
+    let currentMode = "auto";
+    let pickLeftSet = new Set();
+    let pickRightSet = new Set();
+    let selectedKresSet = new Set();
+    let hasUserTouchedKres = false;
+
+    let memLast2DAdu = [];
+    let memMassalKres = [];
+    let memMassalNon = [];
+    let lastActiveOrigin = "adu";
+
+    const gridAH = document.getElementById("gridAH");
+    const kresBoard = document.getElementById("kresBoard");
+    const kresSelectButtons = document.getElementById("kresSelectButtons");
+    const btnSelectAllKres = document.getElementById("btnSelectAllKres");
+    const restMode = document.getElementById("restMode");
+    const manualExpr = document.getElementById("manualExpr");
+    const poltarAs = document.getElementById("poltarAs");
+    const poltarKop = document.getElementById("poltarKop");
+    const poltarKepala = document.getElementById("poltarKepala");
+    const poltarEkor = document.getElementById("poltarEkor");
+    const bbfsInput = document.getElementById("bbfsInput");
+    const massalInput = document.getElementById("massalInput");
+    const massalKresOut = document.getElementById("massalKresOut");
+    const massalNonOut = document.getElementById("massalNonOut");
+    const countMassalKres = document.getElementById("countMassalKres");
+    const countMassalNon = document.getElementById("countMassalNon");
+    const optBB = document.getElementById("optBB");
+    const optTwin = document.getElementById("optTwin");
+    const finalFilter = document.getElementById("finalFilter");
+    const filterMode = document.getElementById("filterMode");
+    const separator = document.getElementById("separator");
+    const inputAs = document.getElementById("inputAs");
+    const inputKop = document.getElementById("inputKop");
+    const sourceOverride = document.getElementById("sourceOverride");
+    const activeSourceBadge = document.getElementById("activeSourceBadge");
+    const resultBox = document.getElementById("resultBox");
+    const statTotal = document.getElementById("statTotal");
+    const statCategory = document.getElementById("statCategory");
+    const statKres = document.getElementById("statKres");
+    const statMode = document.getElementById("statMode");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function getSep() {
+      return separator.value === "\\n" ? "\n" : separator.value;
+    }
+
+    function extractDigits(str) {
+      const seen = new Set();
+      const out = [];
+      for (const ch of String(str || "")) {
+        if (ch >= "0" && ch <= "9" && !seen.has(ch)) {
+          seen.add(ch);
+          out.push(ch);
+        }
+      }
+      return out.sort();
+    }
+
+    function parse2DLines(raw) {
+      const tokens = String(raw || "").split(/[^0-9]+/).filter(Boolean);
+      const valid = [];
+      tokens.forEach(tok => {
+        if (tok.length === 2) valid.push(tok);
+        else if (tok.length > 2 && tok.length % 2 === 0) {
+          for (let i = 0; i < tok.length; i += 2) valid.push(tok.slice(i, i + 2));
+        }
+      });
+      return valid;
+    }
+
+    COLS.forEach(c => {
+      const box = document.createElement("div");
+      box.className = "input-box";
+      box.innerHTML = `
+        <label for="col_${c}">
+          <span>Kolom ${c}</span>
+          <span class="count" id="cnt_${c}">0 digit</span>
+        </label>
+        <input type="text" id="col_${c}" inputmode="numeric" placeholder="0-9" />
+      `;
+      gridAH.appendChild(box);
+      box.querySelector("input").addEventListener("input", () => {
+        updateCountsAndKres();
+        saveState();
+      });
+    });
+
+    function buildPicker(containerId, targetSet) {
+      const el = document.getElementById(containerId);
+      COLS.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pick-btn";
+        btn.textContent = c;
+        btn.addEventListener("click", () => {
+          if (targetSet.has(c)) {
+            targetSet.delete(c);
+            btn.classList.remove("selected");
+          } else {
+            targetSet.add(c);
+            btn.classList.add("selected");
+          }
+        });
+        el.appendChild(btn);
+      });
+    }
+    buildPicker("pickLeft", pickLeftSet);
+    buildPicker("pickRight", pickRightSet);
+
+    document.getElementById("btnAddPair").addEventListener("click", () => {
+      const left = COLS.filter(c => pickLeftSet.has(c)).join("");
+      const right = COLS.filter(c => pickRightSet.has(c)).join("");
+      if (!left || !right) {
+        showToast("Pilih minimal 1 kolom Kiri & Kanan.");
+        return;
+      }
+      const pair = `${left}*${right}`;
+      manualExpr.value = manualExpr.value.trim() ? `${manualExpr.value.trim()}, ${pair}` : pair;
+      saveState();
+      showToast(`Ditambahkan: ${pair}`);
+    });
+
+    const modeLabelMap = {
+      auto: "Otomatis (Kres ≥ 2x)",
+      manual: "Manual (A–H)",
+      poltar: "Poltar 4 Posisi",
+      bbfs: "BBFS"
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        document.getElementById("panelAuto").classList.toggle("active", currentMode === "auto");
+        document.getElementById("panelManual").classList.toggle("active", currentMode === "manual");
+        document.getElementById("panelPoltar").classList.toggle("active", currentMode === "poltar");
+        document.getElementById("panelBBFS").classList.toggle("active", currentMode === "bbfs");
+        statMode.textContent = modeLabelMap[currentMode] || currentMode;
+        saveState();
+      });
+    });
+
+    [
+      restMode, manualExpr, poltarAs, poltarKop, poltarKepala, poltarEkor,
+      bbfsInput, massalInput, optBB, optTwin, finalFilter, filterMode,
+      separator, inputAs, inputKop, sourceOverride
+    ].forEach(el => {
+      el.addEventListener("input", () => {
+        if (el === sourceOverride) updateActiveSourceBadge();
+        saveState();
+      });
+      el.addEventListener("change", () => {
+        if (el === sourceOverride) updateActiveSourceBadge();
+        saveState();
+      });
+    });
+
+    function getColumnDigits() {
+      const map = {};
+      COLS.forEach(c => {
+        map[c] = extractDigits(document.getElementById(`col_${c}`).value);
+      });
+      return map;
+    }
+
+    function computeKres(colMap) {
+      const freq = {};
+      for (let i = 0; i <= 9; i++) freq[String(i)] = 0;
+      COLS.forEach(c => {
+        colMap[c].forEach(d => { freq[d] += 1; });
+      });
+      const ranked = Object.entries(freq)
+        .filter(([, count]) => count > 0)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const eligible = ranked.filter(([, count]) => count >= 2);
+      return { ranked, eligible };
+    }
+
+    function updateCountsAndKres() {
+      const colMap = getColumnDigits();
+      COLS.forEach(c => {
+        document.getElementById(`cnt_${c}`).textContent = `${colMap[c].length} digit`;
+      });
+
+      const { ranked, eligible } = computeKres(colMap);
+      const eligibleDigits = eligible.map(([d]) => d);
+
+      Array.from(selectedKresSet).forEach(d => {
+        if (!eligibleDigits.includes(d)) selectedKresSet.delete(d);
+      });
+
+      if (!hasUserTouchedKres && eligibleDigits.length) {
+        selectedKresSet = new Set(eligibleDigits);
+      }
+
+      if (!ranked.length) {
+        kresBoard.innerHTML = `<span class="card-sub">Isi kolom A–H untuk melihat angka kres.</span>`;
+      } else {
+        kresBoard.innerHTML = ranked.map(([d, count]) => {
+          const isElig = count >= 2;
+          const isSel = selectedKresSet.has(d);
+          return `<span class="kres-chip ${isElig ? "eligible" : ""} ${isSel ? "selected" : ""}">${d} <span>(${count}x)</span></span>`;
+        }).join("");
+      }
+
+      if (!eligible.length) {
+        kresSelectButtons.innerHTML = `<span class="card-sub">Belum ada digit yang kres minimal 2x.</span>`;
+        statKres.textContent = "-";
+        return;
+      }
+
+      kresSelectButtons.innerHTML = "";
+      eligible.forEach(([d, count]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `kres-toggle-btn ${selectedKresSet.has(d) ? "active" : ""}`;
+        btn.textContent = `Adu ${d} (${count}x)`;
+        btn.addEventListener("click", () => {
+          hasUserTouchedKres = true;
+          if (selectedKresSet.has(d)) selectedKresSet.delete(d);
+          else selectedKresSet.add(d);
+          updateCountsAndKres();
+          saveState();
+        });
+        kresSelectButtons.appendChild(btn);
+      });
+
+      const activeList = eligibleDigits.filter(d => selectedKresSet.has(d));
+      statKres.textContent = activeList.length ? activeList.join(", ") : "-";
+    }
+
+    btnSelectAllKres.addEventListener("click", () => {
+      const { eligible } = computeKres(getColumnDigits());
+      if (!eligible.length) {
+        showToast("Belum ada digit yang kres minimal 2x.");
+        return;
+      }
+      hasUserTouchedKres = true;
+      selectedKresSet = new Set(eligible.map(([d]) => d));
+      updateCountsAndKres();
+      saveState();
+      showToast("Semua digit kres ≥ 2x dipilih.");
+    });
+
+    function combineSets(leftArr, rightArr, useBB, useTwin, outSet) {
+      leftArr.forEach(a => {
+        rightArr.forEach(b => {
+          if (a === b && !useTwin) return;
+          outSet.add(a + b);
+          if (useBB && a !== b) outSet.add(b + a);
+        });
+      });
+    }
+
+    function applyFinalFilter(lines) {
+      const filterDigits = extractDigits(finalFilter.value);
+      if (!filterDigits.length) return lines;
+      if (filterMode.value === "include") {
+        return lines.filter(line => filterDigits.some(d => line.includes(d)));
+      }
+      return lines.filter(line => !filterDigits.some(d => line.includes(d)));
+    }
+
+    function getActive2DSource() {
+      const mode = sourceOverride.value === "auto" ? lastActiveOrigin : sourceOverride.value;
+      if (mode === "adu") return { label: "Hasil Adu AI 2DB", lines: memLast2DAdu };
+      if (mode === "massal_kres") return { label: "Kres Massal (Kres ≥ 2x)", lines: memMassalKres };
+      if (mode === "massal_non") return { label: "Kres Massal (Tidak Kres 1x)", lines: memMassalNon };
+      if (mode === "massal_all") {
+        const union = Array.from(new Set([...memMassalKres, ...memMassalNon])).sort();
+        return { label: "Kres Massal (Gabung Semua)", lines: union };
+      }
+      return { label: "Belum ada", lines: [] };
+    }
+
+    function updateActiveSourceBadge() {
+      const src = getActive2DSource();
+      activeSourceBadge.textContent = `Sumber 2D Aktif: ${src.label} (${src.lines.length} line)`;
+    }
+
+    document.getElementById("btnGen2D").addEventListener("click", () => {
+      const colMap = getColumnDigits();
+      const useBB = optBB.checked;
+      const useTwin = optTwin.checked;
+      const rawSet = new Set();
+
+      if (currentMode === "auto") {
+        const { eligible } = computeKres(colMap);
+        const eligibleDigits = eligible.map(([d]) => d);
+        const chosenKres = eligibleDigits.filter(d => selectedKresSet.has(d));
+
+        if (!eligibleDigits.length) {
+          showToast("Tidak ada angka yang kres minimal 2x.");
+          return;
+        }
+        if (!chosenKres.length) {
+          showToast("Pilih minimal 1 angka kres (≥ 2x) untuk diadu.");
+          return;
+        }
+        const allInputDigits = new Set();
+        COLS.forEach(c => colMap[c].forEach(d => allInputDigits.add(d)));
+        const basePool = restMode.value === "input_rest"
+          ? Array.from(allInputDigits)
+          : ["0","1","2","3","4","5","6","7","8","9"];
+        const rest = basePool.filter(d => !chosenKres.includes(d));
+        if (!rest.length) {
+          showToast("Tidak ada angka sisa untuk diadu dengan kres.");
+          return;
+        }
+        combineSets(chosenKres, rest, useBB, useTwin, rawSet);
+      } else if (currentMode === "manual") {
+        const expr = manualExpr.value.toUpperCase().trim();
+        if (!expr) {
+          showToast("Isi ekspresi tarung manual, contoh: A*B, A*BC");
+          return;
+        }
+        const parts = expr.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
+        let validPairs = 0;
+        parts.forEach(part => {
+          const split = part.split(/[*xX]/);
+          if (split.length !== 2) return;
+          const leftCols = split[0].replace(/[^A-H]/g, "").split("");
+          const rightCols = split[1].replace(/[^A-H]/g, "").split("");
+          const leftDigits = new Set();
+          const rightDigits = new Set();
+          leftCols.forEach(c => (colMap[c] || []).forEach(d => leftDigits.add(d)));
+          rightCols.forEach(c => (colMap[c] || []).forEach(d => rightDigits.add(d)));
+          if (leftDigits.size && rightDigits.size) {
+            combineSets(Array.from(leftDigits), Array.from(rightDigits), useBB, useTwin, rawSet);
+            validPairs++;
+          }
+        });
+        if (!validPairs) {
+          showToast("Tidak ada pasangan manual yang valid.");
+          return;
+        }
+      } else if (currentMode === "poltar") {
+        const k = extractDigits(poltarKepala.value);
+        const e = extractDigits(poltarEkor.value);
+        if (!k.length || !e.length) {
+          showToast("Isi digit Kepala dan Ekor pada Poltar 4 Posisi.");
+          return;
+        }
+        combineSets(k, e, useBB, useTwin, rawSet);
+      } else if (currentMode === "bbfs") {
+        const digits = extractDigits(bbfsInput.value);
+        if (digits.length < 2 && !useTwin) {
+          showToast("Isi minimal 2 digit pada BBFS.");
+          return;
+        }
+        combineSets(digits, digits, useBB, useTwin, rawSet);
+      }
+
+      const lines = applyFinalFilter(Array.from(rawSet).sort());
+      memLast2DAdu = lines;
+      lastActiveOrigin = "adu";
+      updateActiveSourceBadge();
+
+      resultBox.value = lines.join(getSep());
+      statTotal.textContent = String(lines.length);
+      statCategory.textContent = `2D (${modeLabelMap[currentMode]})`;
+      saveState();
+      showToast(`Selesai! ${lines.length} line 2D dihasilkan.`);
+    });
+
+    document.getElementById("btnProcessMassal").addEventListener("click", () => {
+      const parsed = parse2DLines(massalInput.value);
+      if (!parsed.length) {
+        showToast("Tidak ditemukan line 2D valid di kolom Input Massal.");
+        return;
+      }
+
+      const freq = {};
+      parsed.forEach(line => { freq[line] = (freq[line] || 0) + 1; });
+
+      const kres = Object.keys(freq).filter(k => freq[k] >= 2).sort();
+      const nonKres = Object.keys(freq).filter(k => freq[k] === 1).sort();
+
+      memMassalKres = kres;
+      memMassalNon = nonKres;
+      lastActiveOrigin = "massal_all";
+
+      const sep = getSep();
+      massalKresOut.value = kres.join(sep);
+      massalNonOut.value = nonKres.join(sep);
+      countMassalKres.textContent = String(kres.length);
+      countMassalNon.textContent = String(nonKres.length);
+
+      resultBox.value = [
+        `=== KRES (≥ 2x) : ${kres.length} line ===`,
+        kres.length ? kres.join(sep) : "-",
+        "",
+        `=== TIDAK KRES (1x) : ${nonKres.length} line ===`,
+        nonKres.length ? nonKres.join(sep) : "-"
+      ].join("\n");
+
+      statTotal.textContent = String(kres.length + nonKres.length);
+      statCategory.textContent = `Massal (Kres: ${kres.length} | Non: ${nonKres.length})`;
+      updateActiveSourceBadge();
+      saveState();
+      showToast(`Kres Massal: ${kres.length} kres, ${nonKres.length} tidak kres.`);
+    });
+
+    document.getElementById("btnResetMassal").addEventListener("click", () => {
+      massalInput.value = "";
+      massalKresOut.value = "";
+      massalNonOut.value = "";
+      countMassalKres.textContent = "0";
+      countMassalNon.textContent = "0";
+      memMassalKres = [];
+      memMassalNon = [];
+      if (lastActiveOrigin === "massal_all") lastActiveOrigin = "adu";
+      updateActiveSourceBadge();
+      saveState();
+      showToast("Kolom Input Massal 2D direset.");
+    });
+
+    document.getElementById("btnGen3D").addEventListener("click", () => {
+      const out = new Set();
+      const pKop = extractDigits(poltarKop.value);
+      const pKep = extractDigits(poltarKepala.value);
+      const pEko = extractDigits(poltarEkor.value);
+
+      if (currentMode === "poltar" && pKop.length && pKep.length && pEko.length) {
+        pKop.forEach(k => pKep.forEach(h => pEko.forEach(e => out.add(k + h + e))));
+        const unique = Array.from(out).sort();
+        resultBox.value = unique.join(getSep());
+        statTotal.textContent = String(unique.length);
+        statCategory.textContent = "3D (Poltar Kop×Kepala×Ekor)";
+        saveState();
+        showToast(`Selesai! ${unique.length} line 3D dihasilkan.`);
+        return;
+      }
+
+      const kops = extractDigits(inputKop.value || poltarKop.value);
+      if (!kops.length) {
+        showToast("Isi digit KOP terlebih dahulu untuk meracik 3D.");
+        return;
+      }
+      const src = getActive2DSource();
+      if (!src.lines.length) {
+        showToast("Sumber 2D masih kosong. Jalankan Generate 2D atau Kres Massal dulu.");
+        return;
+      }
+      kops.forEach(k => src.lines.forEach(d2 => out.add(k + d2)));
+      const unique = Array.from(out).sort();
+      resultBox.value = unique.join(getSep());
+      statTotal.textContent = String(unique.length);
+      statCategory.textContent = `3D (Kop + ${src.label})`;
+      saveState();
+      showToast(`Selesai! ${unique.length} line 3D dihasilkan.`);
+    });
+
+    document.getElementById("btnGen4D").addEventListener("click", () => {
+      const out = new Set();
+      const pAs = extractDigits(poltarAs.value);
+      const pKop = extractDigits(poltarKop.value);
+      const pKep = extractDigits(poltarKepala.value);
+      const pEko = extractDigits(poltarEkor.value);
+
+      if (currentMode === "poltar" && pAs.length && pKop.length && pKep.length && pEko.length) {
+        pAs.forEach(a => pKop.forEach(k => pKep.forEach(h => pEko.forEach(e => out.add(a + k + h + e)))));
+        const unique = Array.from(out).sort();
+        resultBox.value = unique.join(getSep());
+        statTotal.textContent = String(unique.length);
+        statCategory.textContent = "4D (Poltar As×Kop×Kepala×Ekor)";
+        saveState();
+        showToast(`Selesai! ${unique.length} line 4D dihasilkan.`);
+        return;
+      }
+
+      const asList = extractDigits(inputAs.value || poltarAs.value);
+      const kops = extractDigits(inputKop.value || poltarKop.value);
+      if (!asList.length || !kops.length) {
+        showToast("Isi digit AS dan KOP terlebih dahulu untuk meracik 4D.");
+        return;
+      }
+      const src = getActive2DSource();
+      if (!src.lines.length) {
+        showToast("Sumber 2D masih kosong. Jalankan Generate 2D atau Kres Massal dulu.");
+        return;
+      }
+      asList.forEach(a => kops.forEach(k => src.lines.forEach(d2 => out.add(a + k + d2))));
+      const unique = Array.from(out).sort();
+      resultBox.value = unique.join(getSep());
+      statTotal.textContent = String(unique.length);
+      statCategory.textContent = `4D (As+Kop + ${src.label})`;
+      saveState();
+      showToast(`Selesai! ${unique.length} line 4D dihasilkan.`);
+    });
+
+    async function copyText(text, label) {
+      if (!String(text || "").trim()) {
+        showToast(`Belum ada ${label} untuk disalin.`);
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`${label} berhasil disalin!`);
+      } catch {
+        const tmp = document.createElement("textarea");
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+        showToast(`${label} berhasil disalin!`);
+      }
+    }
+
+    document.getElementById("btnCopy").addEventListener("click", () => copyText(resultBox.value, "Hasil tampungan"));
+    document.getElementById("btnCopyMassalKres").addEventListener("click", () => copyText(massalKresOut.value, "Hasil Kres Massal"));
+    document.getElementById("btnCopyMassalNon").addEventListener("click", () => copyText(massalNonOut.value, "Hasil Tidak Kres"));
+
+    document.getElementById("btnClearAH").addEventListener("click", () => {
+      COLS.forEach(c => { document.getElementById(`col_${c}`).value = ""; });
+      selectedKresSet.clear();
+      hasUserTouchedKres = false;
+      updateCountsAndKres();
+      saveState();
+      showToast("Kolom A–H dikosongkan.");
+    });
+
+    document.getElementById("btnClearAll").addEventListener("click", () => {
+      COLS.forEach(c => { document.getElementById(`col_${c}`).value = ""; });
+      manualExpr.value = "";
+      poltarAs.value = "";
+      poltarKop.value = "";
+      poltarKepala.value = "";
+      poltarEkor.value = "";
+      bbfsInput.value = "";
+      massalInput.value = "";
+      massalKresOut.value = "";
+      massalNonOut.value = "";
+      countMassalKres.textContent = "0";
+      countMassalNon.textContent = "0";
+      finalFilter.value = "";
+      inputAs.value = "";
+      inputKop.value = "";
+      resultBox.value = "";
+      statTotal.textContent = "0";
+      statCategory.textContent = "-";
+      memLast2DAdu = [];
+      memMassalKres = [];
+      memMassalNon = [];
+      lastActiveOrigin = "adu";
+      pickLeftSet.clear();
+      pickRightSet.clear();
+      selectedKresSet.clear();
+      hasUserTouchedKres = false;
+      document.querySelectorAll(".pick-btn").forEach(b => b.classList.remove("selected"));
+      updateCountsAndKres();
+      updateActiveSourceBadge();
+      localStorage.removeItem(STORAGE_KEY);
+      showToast("Semua data telah dikosongkan.");
+    });
+
+    function saveState() {
+      const cols = {};
+      COLS.forEach(c => { cols[c] = document.getElementById(`col_${c}`).value; });
+      const data = {
+        cols,
+        currentMode,
+        selectedKres: Array.from(selectedKresSet),
+        hasUserTouchedKres,
+        restMode: restMode.value,
+        manualExpr: manualExpr.value,
+        poltarAs: poltarAs.value,
+        poltarKop: poltarKop.value,
+        poltarKepala: poltarKepala.value,
+        poltarEkor: poltarEkor.value,
+        bbfsInput: bbfsInput.value,
+        massalInput: massalInput.value,
+        optBB: optBB.checked,
+        optTwin: optTwin.checked,
+        finalFilter: finalFilter.value,
+        filterMode: filterMode.value,
+        separator: separator.value,
+        inputAs: inputAs.value,
+        inputKop: inputKop.value,
+        sourceOverride: sourceOverride.value,
+        memLast2DAdu,
+        memMassalKres,
+        memMassalNon,
+        lastActiveOrigin
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.cols) {
+          COLS.forEach(c => {
+            if (data.cols[c] !== undefined) document.getElementById(`col_${c}`).value = data.cols[c];
+          });
+        }
+        if (Array.isArray(data.selectedKres)) selectedKresSet = new Set(data.selectedKres);
+        if (typeof data.hasUserTouchedKres === "boolean") hasUserTouchedKres = data.hasUserTouchedKres;
+        if (data.restMode) restMode.value = data.restMode;
+        if (data.manualExpr !== undefined) manualExpr.value = data.manualExpr;
+        if (data.poltarAs !== undefined) poltarAs.value = data.poltarAs;
+        if (data.poltarKop !== undefined) poltarKop.value = data.poltarKop;
+        if (data.poltarKepala !== undefined) poltarKepala.value = data.poltarKepala;
+        if (data.poltarEkor !== undefined) poltarEkor.value = data.poltarEkor;
+        if (data.bbfsInput !== undefined) bbfsInput.value = data.bbfsInput;
+        if (data.massalInput !== undefined) massalInput.value = data.massalInput;
+        if (typeof data.optBB === "boolean") optBB.checked = data.optBB;
+        if (typeof data.optTwin === "boolean") optTwin.checked = data.optTwin;
+        if (data.finalFilter !== undefined) finalFilter.value = data.finalFilter;
+        if (data.filterMode) filterMode.value = data.filterMode;
+        if (data.separator) separator.value = data.separator;
+        if (data.inputAs !== undefined) inputAs.value = data.inputAs;
+        if (data.inputKop !== undefined) inputKop.value = data.inputKop;
+        if (data.sourceOverride) sourceOverride.value = data.sourceOverride;
+        if (Array.isArray(data.memLast2DAdu)) memLast2DAdu = data.memLast2DAdu;
+        if (Array.isArray(data.memMassalKres)) memMassalKres = data.memMassalKres;
+        if (Array.isArray(data.memMassalNon)) memMassalNon = data.memMassalNon;
+        if (data.lastActiveOrigin) lastActiveOrigin = data.lastActiveOrigin;
+
+        const sep = getSep();
+        massalKresOut.value = memMassalKres.join(sep);
+        massalNonOut.value = memMassalNon.join(sep);
+        countMassalKres.textContent = String(memMassalKres.length);
+        countMassalNon.textContent = String(memMassalNon.length);
+
+        if (data.currentMode && data.currentMode !== "auto") {
+          const btn = document.querySelector(`.tab-btn[data-mode="${data.currentMode}"]`);
+          if (btn) btn.click();
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }
+
+    loadState();
+    updateCountsAndKres();
+    updateActiveSourceBadge();
+  </script>
+</body>
+</html>
